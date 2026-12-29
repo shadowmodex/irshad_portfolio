@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="1024" height="1024" role="img" aria-label="Shadow Store">
+  <title>Shadow Store</title>
+  <rect width="160" height="160" fill="#101C19" />
+  <path fill="#F9F1DF" d="M59 30 H98 Q102 30 102 34 V50 Q102 54 98 54 H59 C49.667 54 49.667 68 59 68 H101 C118.121 68 132 81.879 132 99 C132 116.121 118.121 130 101 130 H62 Q58 130 58 126 V110 Q58 106 62 106 H101 C110.333 106 110.333 92 101 92 H59 C41.879 92 28 78.121 28 61 C28 43.879 41.879 30 59 30 Z"/>
+  <path fill="#BBCE78" d="M113 30 h14 q5 0 5 5 v14 q0 5 -5 5 h-14 q-5 0 -5 -5 v-14 q0 -5 5 -5 Z"/>
+  <path fill="#BBCE78" d="M33 106 h14 q5 0 5 5 v14 q0 5 -5 5 h-14 q-5 0 -5 -5 v-14 q0 -5 5 -5 Z"/>
+</svg>

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.shadowmodex.shadowstore",
+      "sha256_cert_fingerprints": [
+        "C9:A9:D1:AE:BC:F5:9A:C2:D8:E3:B4:F9:37:31:A8:84:E3:A1:F9:09:BF:E6:4E:D9:10:2E:EF:BF:2D:82:50:BC"
+      ]
+    }
+  }
+]

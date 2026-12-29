@@ -25,5 +25,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "has": [
+        {
+          "type": "host",
+          "value": "irshadakhtar.site"
+        }
+      ],
+      "source": "/:path((?!console(?:/|$)|api/v1/(?:owner|assets)/|(?:support|privacy|delete-account|shadow-store|\\.well-known/assetlinks\\.json|app/[^/]+)/?$).*)",
+      "destination": "https://www.irshadakhtar.site/:path",
+      "permanent": true
+    }
   ]
 }

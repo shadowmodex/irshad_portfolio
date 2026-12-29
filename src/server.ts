@@ -1,3 +1,5 @@
+import { shadowEntry } from "./shadow-store/portfolio-entry";
+import { shell } from "./shadow-store/shell";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -47,6 +49,16 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const bindings = env as { SHADOW_PROJECT_REF?: string } | undefined;
+      const ref = bindings?.SHADOW_PROJECT_REF ?? (globalThis as { process?: { env?: { SHADOW_PROJECT_REF?: string } } }).process?.env?.SHADOW_PROJECT_REF ?? "";
+      const store = await shadowEntry(request, ref, shell);
+      if (store) {
+        store.headers.set("X-Frame-Options", "DENY");
+        store.headers.set("X-Content-Type-Options", "nosniff");
+        store.headers.set("Referrer-Policy", "no-referrer");
+        store.headers.set("Strict-Transport-Security","max-age=63072000; includeSubDomains; preload");
+        return store;
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
