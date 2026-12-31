@@ -1,0 +1,12 @@
+:root { color-scheme: dark; background: #202420; color: #eee8db; font: 100%/1.65 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 46rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); overflow-wrap: anywhere; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.18; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { margin: 2rem 0 .5rem; }
+p { margin: .5rem 0 1rem; }
+a { color: #e1c48c; text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+footer { margin-top: 2rem; border-top: 1px solid #787b6b; }
+@media print { :root { color: black; background: white; } a { color: inherit; } }
