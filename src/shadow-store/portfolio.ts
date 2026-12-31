@@ -8,12 +8,28 @@ type Listing = {
 	availability: string;
 	desktopUrl?: string | null;
 };
+const STORE_APK_URL =
+	"https://github.com/shadowmodex/ShadowStore-Releases/releases/download/shadow-store-v1.0.1-2-p054/ShadowStore-1.0.1.apk";
+const STORE_APK_SHA256 =
+	"da03b6a6c8b135cd4e40114e3b65c295e7caa6843967a88468918f1c3db7c594";
+const STORE_DOWNLOAD_CARD =
+	`<section class="dl-card" aria-label="Shadow Store Android download">` +
+	`<a class="dl-btn" href="${STORE_APK_URL}" rel="noreferrer">Download Shadow Store 1.0.1</a>` +
+	`<dl class="dl-meta">` +
+	`<div><dt>Version</dt><dd>1.0.1 (2)</dd></div>` +
+	`<div><dt>Size</dt><dd>4.0 MB</dd></div>` +
+	`<div><dt>Requires</dt><dd>Android 8.0+</dd></div>` +
+	`</dl>` +
+	`<p class="dl-note">Immutable GitHub Release · Signed APK · Android confirms installation</p>` +
+	`<p class="dl-hash">SHA-256: <code>${STORE_APK_SHA256}</code></p>` +
+	`</section>`;
+
 const pages = new Map([
 	[
 		"/shadow-store",
 		[
 			"Shadow Store",
-			"Browse Android apps as a guest. Android asks you to confirm each installation. Public downloads are pending approval.",
+			"Browse, install and update Android apps by Irshad Akhtar as a guest. No account is needed to browse or download.",
 		],
 	],
 	[
@@ -73,7 +89,7 @@ export async function portfolio(
 	if (url.pathname === "/.well-known/assetlinks.json")
 		return reply(JSON.stringify(links), "application/json");
 	let page = pages.get(url.pathname);
-	let action = "";
+	let action = url.pathname === "/shadow-store" ? STORE_DOWNLOAD_CARD : "";
 	const slug = /^\/app\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(url.pathname)?.[1];
 	if (slug && slug.length <= 80) {
 		const item = await lookup(slug);
